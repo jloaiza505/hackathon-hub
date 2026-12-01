@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arctic Express · Hackathon Hub</title>
-<link rel="stylesheet" href="style.css?v=milestones">
+<link rel="stylesheet" href="style.css?v=challenge-ideas">
 <script src="hub.js?v=milestones" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><strong>Arctic Express</strong><nav aria-label="Hub sections"><a href="#agenda">Agenda</a><a href="#rules">Rules</a><a href="#resources">Resources</a><a href="#partners">Partners</a></nav><span id="clock">Helsinki time</span></div></header>
+<header class="top"><div class="wrap bar"><strong>Arctic Express</strong><nav aria-label="Hub sections"><a href="#agenda">Agenda</a><a href="#rules">Rules</a><a href="#challenges">Challenge ideas</a><a href="#resources">Resources</a><a href="#partners">Partners</a></nav><span id="clock">Helsinki time</span></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
   <div><p class="eyebrow">Next up</p><div aria-live="polite"><h1 id="title">Hackathon hub</h1><p id="next-event-time"></p></div><div class="actions"><a class="button" href="#agenda">View agenda</a><button type="button" id="enable">Enable desktop alerts</button></div></div>
@@ -42,6 +42,50 @@
 <article class="panel"><h3>Submission rules</h3><ul><li>Build during the event. The competition repo must have zero prior commits.</li><li>Credit open-source libraries, APIs and pre-trained models. Follow sponsor API terms.</li><li>Submit all code and demos by the deadline.</li><li>Follow the law, ethical AI practices and the Code of Conduct. Use data with consent. Organizers can disqualify rule violations and unfair play.</li></ul></article>
 <article class="panel"><h3>Code of conduct</h3><p>Treat people courteously. Demeaning, threatening or discriminatory behavior is prohibited. Compete fairly, help others, respect equipment and clean up.</p><p>Rest, eat and check on teammates. Report concerns to an organizer. Reports are confidential.</p></article>
 </div></section>
+<section id="challenges" aria-labelledby="challenges-title">
+<h2 id="challenges-title">Challenge ideas and tool budgets</h2>
+<p>Use these ideas to shortlist options before the Dec 3 challenge reveal at 09:00 Helsinki time. Confirm eligibility and tool access against the official brief before choosing. Development starts at 09:30.</p>
+<p class="muted">Token estimates assume 100 prototype runs and show model input / output separately. They exclude coding-assistant usage, retries, search calls, and compute. For example, 2,000 input and 500 output tokens per run total 200k input / 50k output.</p>
+<div class="cards">
+<article class="panel"><h3>CREEM + Keenable · Joint track</h3>
+<p><strong>Idea.</strong> Sell a one-off supplier research report. Show a test checkout, then unlock a cited report based on live search for one supplier.</p>
+<p><strong>Tools and access.</strong> CREEM test account, API key and webhook secret. Keenable search API key. A small web app with a server endpoint. Optional Claude API key for the summary.</p>
+<p><strong>Budget.</strong> 200k input / 50k output with summaries, or zero model tokens with a templated report. Allow 100–300 search calls at one to three per run. Verify sponsor quotas and sandbox access.</p></article>
+<article class="panel"><h3>Boat · Challenge 1</h3>
+<p><strong>Idea.</strong> Build a reproducible agent workspace. Fork a prepared VM into two isolated workspaces, run the same checks, and compare the results.</p>
+<p><strong>Tools and access.</strong> Boat VM access and credentials, Git, a shell, and a tiny test project. Optional Claude API key for agent-driven diagnosis.</p>
+<p><strong>Budget.</strong> Zero model tokens for a scripted demo, or about 300k input / 75k output with diagnosis. Track VM hours and concurrent forks separately.</p></article>
+<article class="panel"><h3>Verda · Bounty</h3>
+<p><strong>Idea.</strong> Turn a support-ticket batch into a review queue. Show how a GPU-hosted model classifies a sample batch and compare latency and accuracy with a baseline.</p>
+<p><strong>Tools and access.</strong> Verda GPU or inference access, a small open model, synthetic or consented tickets, and a benchmark script. Confirm model and GPU availability during the workshop.</p>
+<p><strong>Budget.</strong> About 80k input / 10k output for 100 model calls. Hosted open-model inference uses compute or endpoint quota separately from Claude credits.</p></article>
+<article class="panel"><h3>AWS</h3>
+<p><strong>Idea.</strong> Build a runbook assistant that answers a question from sample operational docs and points to the exact source passage.</p>
+<p><strong>Tools and access.</strong> AWS account with Bedrock model access in an eligible region, AWS CLI or SDK, and sample docs. Kiro is optional for development.</p>
+<p><strong>Budget.</strong> About 250k input / 50k output. Check AWS model quotas and credits separately.</p></article>
+<article class="panel"><h3>Anthropic</h3>
+<p><strong>Idea.</strong> Turn a messy product brief into a structured QA checklist with explicit acceptance criteria. Demo one brief against a small set of expected results.</p>
+<p><strong>Tools and access.</strong> Claude Console and an API key, sample briefs, a JSON schema, and a backend or local script.</p>
+<p><strong>Budget.</strong> About 150k input / 60k output. Event materials list $50 in Claude API credits per participant. Check the balance and model rates in Console before running batches.</p></article>
+<article class="panel"><h3>Lovable</h3>
+<p><strong>Idea.</strong> Prototype a team intake dashboard with assignment and status changes. Demo the happy path with sample records.</p>
+<p><strong>Tools and access.</strong> Lovable account, sample data, and optional GitHub export. Confirm workshop access and offer details at kickoff.</p>
+<p><strong>Budget.</strong> Zero runtime model tokens for the dashboard. Track Lovable generation credits separately.</p></article>
+<article class="panel"><h3>Framer</h3>
+<p><strong>Idea.</strong> Build a landing page for the chosen prototype with one clear user journey, a demo embed, and a signup mockup.</p>
+<p><strong>Tools and access.</strong> Framer account, approved demo assets, and an export or publish option. The event offer has eligibility requirements.</p>
+<p><strong>Budget.</strong> Zero runtime model tokens. Check plan access if you need custom publishing features.</p></article>
+<article class="panel"><h3>Project A</h3>
+<p><strong>Idea.</strong> Make a customer-discovery tracker that turns interview notes into ranked product hypotheses with evidence attached.</p>
+<p><strong>Tools and access.</strong> A spreadsheet or small web app, consented or synthetic interview notes, and an optional Claude API key. Use mentor feedback to test the ranking.</p>
+<p><strong>Budget.</strong> Zero model tokens with manual scoring, or about 200k input / 40k output with summaries.</p></article>
+<article class="panel"><h3>Transition VC</h3>
+<p><strong>Idea.</strong> Build a climate-impact assumption checker that compares two scenarios and shows how a change in one input affects the result.</p>
+<p><strong>Tools and access.</strong> A spreadsheet or lightweight web app, cited public data, and a formula check against a worked example.</p>
+<p><strong>Budget.</strong> Zero model tokens for the calculator. Track source quality and units during the demo.</p></article>
+</div>
+<p>For any option, pick one demo input and expected output, assign a tool owner, and verify one real sponsor call early if the idea depends on it. Keep API keys in local environment variables or server-side secrets.</p>
+</section>
 <section id="resources"><h2>Resources</h2><div class="cards">
 <article class="panel"><h3>Platform, teams and Wi-Fi</h3><p>Teams have 3–4 people. Create a team in the platform’s Teams panel and have teammates join. Solo participants can use the Discord intros and team match channel.</p><p>Wi-Fi network and password are pending. API keys and platform access will be distributed through Hackiterate.</p><div class="links"><a href="https://iterate.inc/arctic-express-hackathon?welcome=true&amp;tab=resources">Hackiterate Resources</a><a href="https://discord.com/invite/t96yNjetu">Join Discord</a></div></article>
 <article class="panel"><h3>Anthropic</h3><p>$50 in Claude API credits per participant. Active Dec 3 at 08:00 through Dec 6 at 23:59 Helsinki time.</p><p>Sign in to the intended Claude Console account, submit the claim form, then check your balance. Credits may take a little while to appear.</p><p>Prizes in API credits · $2,000 first, $1,500 second, $1,000 third.</p><a href="https://platform.claude.com/login?returnTo=%2Foffers%2Fe8c2a9a9-423b-4a1e-8563-27123c10dcb0">Claim Anthropic credits</a></article>
