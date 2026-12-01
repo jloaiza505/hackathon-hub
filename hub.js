@@ -90,6 +90,7 @@ const state = {
   focus: ["all", "train", "local"].includes(saved.focus) ? saved.focus : "all",
   personal: Array.isArray(saved.personal) ? saved.personal : [],
   checklist: saved.checklist || {},
+  desktopAlerts: saved.desktopAlerts !== false,
   sent: new Set(saved.sent || [])
 };
 
@@ -153,11 +154,20 @@ function renderPersonal() {
 
 let notificationHint = "";
 let alertThemeTimer;
+const desktopNotifications = new Set();
+
+function desktopAlertsEnabled() {
+  return state.desktopAlerts && window.Notification?.permission === "granted";
+}
+
+function closeDesktopNotifications() {
+  for (const notification of desktopNotifications) notification.close();
+  desktopNotifications.clear();
+}
+
 function updateStatus() {
-  const permission = window.Notification?.permission;
-  const enabled = permission === "granted";
-  get("enable").disabled = enabled;
-  get("enable").textContent = enabled ? "Desktop alerts enabled" : "Enable desktop alerts";
+  const enabled = desktopAlertsEnabled();
+  get("enable").textContent = enabled ? "Disable desktop alerts" : "Enable desktop alerts";
   const availability = enabled ? "Desktop and in-page alerts are on." : "In-page alerts are on.";
   get("status").textContent = availability + " Keep this tab open and your computer awake." +
     (notificationHint ? " " + notificationHint : "") +
@@ -173,11 +183,14 @@ function notify(title, detail) {
   const row = element("div", title + " · " + detail);
   const target = get("alerts");
   target.prepend(row);
-  get("dismiss-alerts").hidden = false;
+  const dismiss = get("dismiss-alerts");
+  if (dismiss) dismiss.hidden = false;
   if (target.children.length > 5) target.lastElementChild.remove();
-  if (window.Notification?.permission === "granted") {
+  if (desktopAlertsEnabled()) {
     try {
-      new Notification(title, { body: detail, tag: title, renotify: true });
+      const notification = new Notification(title, { body: detail, tag: title, renotify: true });
+      desktopNotifications.add(notification);
+      notification.addEventListener("close", () => desktopNotifications.delete(notification), { once: true });
     } catch {
       notificationHint = "Desktop delivery failed. In-page alerts are still available.";
       updateStatus();
@@ -227,26 +240,44 @@ function tick(now = Date.now()) {
   }
 }
 
-get("dismiss-alerts").addEventListener("click", () => {
+get("dismiss-alerts")?.addEventListener("click", event => {
   clearTimeout(alertThemeTimer);
   document.documentElement.classList.remove("alert-active");
   get("alerts").replaceChildren();
-  get("dismiss-alerts").hidden = true;
+  closeDesktopNotifications();
+  event.currentTarget.hidden = true;
   get("test").focus();
 });
 
-get("enable").addEventListener("click", async () => {
+get("enable").addEventListener("click", async event => {
+  notificationHint = "";
+  if (desktopAlertsEnabled()) {
+    state.desktopAlerts = false;
+    closeDesktopNotifications();
+    save();
+    return;
+  }
+  const button = event.currentTarget;
+  button.disabled = true;
   try {
     if (!window.isSecureContext || !window.Notification) {
       notificationHint = "Open the hub using the local launcher in a browser that supports notifications.";
     } else {
-      const permission = await window.Notification.requestPermission();
-      notificationHint = permission === "granted" ? "" : "Allow notifications in this site’s browser settings to receive desktop alerts.";
+      const permission = window.Notification.permission === "granted"
+        ? "granted" : await window.Notification.requestPermission();
+      if (permission === "granted") {
+        state.desktopAlerts = true;
+        save();
+      } else {
+        notificationHint = "Allow notifications in this site’s browser settings to receive desktop alerts.";
+      }
     }
   } catch {
     notificationHint = "Your browser could not enable desktop notifications.";
+  } finally {
+    button.disabled = false;
+    updateStatus();
   }
-  updateStatus();
 });
 get("test").addEventListener("click", () => notify("Arctic Express test alert", "Reminders are working in this tab."));
 get("focus").value = state.focus;
