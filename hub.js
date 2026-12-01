@@ -173,6 +173,7 @@ function notify(title, detail) {
   const row = element("div", title + " · " + detail);
   const target = get("alerts");
   target.prepend(row);
+  get("dismiss-alerts").hidden = false;
   if (target.children.length > 5) target.lastElementChild.remove();
   if (window.Notification?.permission === "granted") {
     try {
@@ -225,6 +226,14 @@ function tick(now = Date.now()) {
     notify(item.title, detail + " · " + showTime(item.time) + " Helsinki");
   }
 }
+
+get("dismiss-alerts").addEventListener("click", () => {
+  clearTimeout(alertThemeTimer);
+  document.documentElement.classList.remove("alert-active");
+  get("alerts").replaceChildren();
+  get("dismiss-alerts").hidden = true;
+  get("test").focus();
+});
 
 get("enable").addEventListener("click", async () => {
   try {
