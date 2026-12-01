@@ -45,41 +45,108 @@
 <section id="challenges" aria-labelledby="challenges-title">
 <h2 id="challenges-title">Challenge ideas and tool budgets</h2>
 <p>Use these ideas to shortlist options before the Dec 3 challenge reveal at 09:00 Helsinki time. Confirm eligibility and tool access against the official brief before choosing. Development starts at 09:30.</p>
+<p>Each card shows a suggested stack and the experience that helps with its hardest parts.</p>
 <p class="muted">Token estimates assume 100 prototype runs and show model input / output separately. They exclude coding-assistant usage, retries, search calls, and compute. For example, 2,000 input and 500 output tokens per run total 200k input / 50k output.</p>
 <div class="cards">
 <article class="panel"><h3>CREEM + Keenable · Joint track</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Backend route</li>
+  <li>CREEM test checkout</li>
+  <li>Webhook verification</li>
+  <li>Keenable Search API</li>
+  <li>Claude API (optional)</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Know how to call an API from a server and handle a webhook. Someone who has built a checkout can own the payment-to-report handoff. Search experience helps with query quality and citations.</p>
 <p><strong>Idea.</strong> Sell a one-off supplier research report. Show a test checkout, then unlock a cited report based on live search for one supplier.</p>
 <p><strong>Tools and access.</strong> CREEM test account, API key and webhook secret. Keenable search API key. A small web app with a server endpoint. Optional Claude API key for the summary.</p>
 <p><strong>Budget.</strong> 200k input / 50k output with summaries, or zero model tokens with a templated report. Allow 100–300 search calls at one to three per run. Verify sponsor quotas and sandbox access.</p></article>
 <article class="panel"><h3>Boat · Challenge 1</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Linux shell</li>
+  <li>Git</li>
+  <li>Boat VM forks</li>
+  <li>Scripted checks</li>
+  <li>Claude API (optional)</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Be comfortable running a project from a terminal. Linux or CI experience helps you script the same setup and checks in both forks and explain any differences.</p>
 <p><strong>Idea.</strong> Build a reproducible agent workspace. Fork a prepared VM into two isolated workspaces, run the same checks, and compare the results.</p>
 <p><strong>Tools and access.</strong> Boat VM access and credentials, Git, a shell, and a tiny test project. Optional Claude API key for agent-driven diagnosis.</p>
 <p><strong>Budget.</strong> Zero model tokens for a scripted demo, or about 300k input / 75k output with diagnosis. Track VM hours and concurrent forks separately.</p></article>
 <article class="panel"><h3>Verda · Bounty</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Python</li>
+  <li>Verda GPU or inference</li>
+  <li>Open model</li>
+  <li>Batch evaluation</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Know how to run a Python script on a batch of inputs. ML deployment experience helps with model setup and GPU use. Evaluation experience helps compare accuracy and latency against a baseline.</p>
 <p><strong>Idea.</strong> Turn a support-ticket batch into a review queue. Show how a GPU-hosted model classifies a sample batch and compare latency and accuracy with a baseline.</p>
 <p><strong>Tools and access.</strong> Verda GPU or inference access, a small open model, synthetic or consented tickets, and a benchmark script. Confirm model and GPU availability during the workshop.</p>
 <p><strong>Budget.</strong> About 80k input / 10k output for 100 model calls. Hosted open-model inference uses compute or endpoint quota separately from Claude credits.</p></article>
 <article class="panel"><h3>AWS</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Amazon Bedrock</li>
+  <li>AWS SDK or CLI</li>
+  <li>Document retrieval</li>
+  <li>Source citations</li>
+  <li>Kiro (optional)</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Know how to call a model API and retrieve a relevant passage from a document. AWS experience helps with region selection, credentials, and permissions. Search experience helps check whether citations support the answer.</p>
 <p><strong>Idea.</strong> Build a runbook assistant that answers a question from sample operational docs and points to the exact source passage.</p>
 <p><strong>Tools and access.</strong> AWS account with Bedrock model access in an eligible region, AWS CLI or SDK, and sample docs. Kiro is optional for development.</p>
 <p><strong>Budget.</strong> About 250k input / 50k output. Check AWS model quotas and credits separately.</p></article>
 <article class="panel"><h3>Anthropic</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Claude API</li>
+  <li>JSON Schema</li>
+  <li>Script or backend</li>
+  <li>Test fixtures</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Know how to make an API call and validate JSON. QA experience helps turn ambiguous requirements into testable acceptance criteria and spot what the generated checklist missed.</p>
 <p><strong>Idea.</strong> Turn a messy product brief into a structured QA checklist with explicit acceptance criteria. Demo one brief against a small set of expected results.</p>
 <p><strong>Tools and access.</strong> Claude Console and an API key, sample briefs, a JSON schema, and a backend or local script.</p>
 <p><strong>Budget.</strong> About 150k input / 60k output. Event materials list $50 in Claude API credits per participant. Check the balance and model rates in Console before running batches.</p></article>
 <article class="panel"><h3>Lovable</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Lovable</li>
+  <li>GitHub sync</li>
+  <li>Forms and tables</li>
+  <li>Record state</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Know how to describe one user flow and its expected result. Product or UX experience helps shape the dashboard. Frontend and Git experience helps fix generated code and prepare the submission repo.</p>
 <p><strong>Idea.</strong> Prototype a team intake dashboard with assignment and status changes. Demo the happy path with sample records.</p>
-<p><strong>Tools and access.</strong> Lovable account, sample data, and optional GitHub export. Confirm workshop access and offer details at kickoff.</p>
+<p><strong>Tools and access.</strong> Lovable account, sample data, and GitHub sync for the submission repo. See <a href="#lovable-access">Lovable access</a> for the free plan and event offer status.</p>
 <p><strong>Budget.</strong> Zero runtime model tokens for the dashboard. Track Lovable generation credits separately.</p></article>
 <article class="panel"><h3>Framer</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Framer</li>
+  <li>Responsive layout</li>
+  <li>Demo embed</li>
+  <li>Site publishing</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Know how to publish a page and check it on a phone. Design or copywriting experience helps explain the problem quickly and make the live demo easy to find.</p>
 <p><strong>Idea.</strong> Build a landing page for the chosen prototype with one clear user journey, a demo embed, and a signup mockup.</p>
-<p><strong>Tools and access.</strong> Framer account, approved demo assets, and an export or publish option. The event offer has eligibility requirements.</p>
+<p><strong>Tools and access.</strong> Framer account and approved demo assets. See <a href="#framer-access">Framer access</a> for eligibility and publishing options.</p>
 <p><strong>Budget.</strong> Zero runtime model tokens. Check plan access if you need custom publishing features.</p></article>
 <article class="panel"><h3>Project A</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Spreadsheet or web app</li>
+  <li>Scoring rubric</li>
+  <li>Evidence links</li>
+  <li>Claude API (optional)</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Know basic spreadsheet formulas or how to build a simple form and table. Customer discovery experience helps turn interview notes into evidence and choose scoring criteria that support a decision.</p>
 <p><strong>Idea.</strong> Make a customer-discovery tracker that turns interview notes into ranked product hypotheses with evidence attached.</p>
 <p><strong>Tools and access.</strong> A spreadsheet or small web app, consented or synthetic interview notes, and an optional Claude API key. Use mentor feedback to test the ranking.</p>
 <p><strong>Budget.</strong> Zero model tokens with manual scoring, or about 200k input / 40k output with summaries.</p></article>
 <article class="panel"><h3>Transition VC</h3>
+<ul class="stack-chips" role="list" aria-label="Suggested stack">
+  <li>Spreadsheet or web app</li>
+  <li>Scenario formulas</li>
+  <li>Unit conversions</li>
+  <li>Public datasets</li>
+</ul>
+<p><strong>What to know beforehand.</strong> Know basic formulas and how to verify a calculation by hand. Climate or energy experience helps choose credible assumptions, convert units, and explain which inputs drive the result.</p>
 <p><strong>Idea.</strong> Build a climate-impact assumption checker that compares two scenarios and shows how a change in one input affects the result.</p>
 <p><strong>Tools and access.</strong> A spreadsheet or lightweight web app, cited public data, and a formula check against a worked example.</p>
 <p><strong>Budget.</strong> Zero model tokens for the calculator. Track source quality and units during the demo.</p></article>
@@ -88,8 +155,28 @@
 </section>
 <section id="resources"><h2>Resources</h2><div class="cards">
 <article class="panel"><h3>Platform, teams and Wi-Fi</h3><p>Teams have 3–4 people. Create a team in the platform’s Teams panel and have teammates join. Solo participants can use the Discord intros and team match channel.</p><p>Wi-Fi network and password are pending. API keys and platform access will be distributed through Hackiterate.</p><div class="links"><a href="https://iterate.inc/arctic-express-hackathon?welcome=true&amp;tab=resources">Hackiterate Resources</a><a href="https://discord.com/invite/t96yNjetu">Join Discord</a></div></article>
-<article class="panel"><h3>Anthropic</h3><p>$50 in Claude API credits per participant. Active Dec 3 at 08:00 through Dec 6 at 23:59 Helsinki time.</p><p>Sign in to the intended Claude Console account, submit the claim form, then check your balance. Credits may take a little while to appear.</p><p>Prizes in API credits · $2,000 first, $1,500 second, $1,000 third.</p><a href="https://platform.claude.com/login?returnTo=%2Foffers%2Fe8c2a9a9-423b-4a1e-8563-27123c10dcb0">Claim Anthropic credits</a></article>
-<article class="panel"><h3>Framer and Lovable</h3><p>Framer’s no-code website builder offers one year of Pro ($360 value) for new users at pre-seed or seed startups. Enter <strong>NS27</strong> in the Partner field when signing up.</p><p>Lovable offer details are pending.</p><a href="https://www.framer.com/startups/">Framer for Startups</a></article>
+<article class="panel">
+<h3>Anthropic · Claude API</h3>
+<p>Use Claude models from your app to turn inputs such as a sponsor brief into structured results.</p>
+<p><strong>Get access.</strong> $50 in Claude API credits per participant, active Dec 3 at 08:00 through Dec 6 at 23:59 Helsinki time. Sign in to the Claude Console account you want credited, submit the claim form, then check your balance. Credits may take a little while to appear.</p>
+<p><strong>Use it in the demo.</strong> Pick one task Claude improves, such as extracting requirements from a brief. Test it on a representative sample and show the input and the resulting checklist during the demo.</p>
+<p>Prizes in API credits · $2,000 first, $1,500 second, $1,000 third.</p>
+<a href="https://platform.claude.com/login?returnTo=%2Foffers%2Fe8c2a9a9-423b-4a1e-8563-27123c10dcb0">Claim Anthropic credits</a>
+</article>
+<article class="panel" id="framer-access">
+<h3>Framer · Project landing page</h3>
+<p>Framer is a visual website builder for designing and publishing a responsive project page without code.</p>
+<p><strong>Get access.</strong> Apply through Framer for Startups and enter <strong>NS27</strong> in the Partner field. The organizer lists one year of Framer Pro ($360 value) for eligible pre-seed or seed startups that are new to Framer. Framer also offers a public Free plan.</p>
+<p><strong>Use it in the submission.</strong> Put the problem and target user in the first screen, then add a screenshot of the result, a prominent link to try the app, and links to the two-minute demo and GitHub repo. Open the published page on a phone and in a signed-out window to check that judges can reach those links.</p>
+<div class="links"><a href="https://www.framer.com/startups/">Apply for Framer Pro</a><a href="https://www.framer.com/pricing/">Framer Free plan</a></div>
+</article>
+<article class="panel" id="lovable-access">
+<h3>Lovable · Working web app</h3>
+<p>Lovable builds web apps from plain-language prompts. Use it to get a clickable interface in front of teammates quickly while someone else integrates the sponsor API.</p>
+<p><strong>Get access.</strong> Check the API Keys section in Hackiterate Resources for the event claim instructions. The organizer’s latest saved notes list Lovable’s offer as pending. While you wait, create a Lovable account and select the public Free plan, which includes up to 5 build credits per day and 30 per month.</p>
+<p><strong>Use it in the demo.</strong> During the event, prompt for one flow with a sample input and a visible result. For example, enter a question, run the sponsor-backed search, and show three results with source links. Test the live flow, then sync the code to GitHub during the event and add setup instructions for judges.</p>
+<div class="links"><a href="https://iterate.inc/arctic-express-hackathon?welcome=true&amp;tab=resources">Check event access</a><a href="https://lovable.dev/pricing">Start on Lovable Free</a><a href="https://docs.lovable.dev/integrations/github">Sync to GitHub</a></div>
+</article>
 <article class="panel"><h3>Share your acceptance</h3><p>Over 1,500 applied and 200 were accepted. Download your acceptance card from the organizer’s Resources page, post the unedited video on LinkedIn or X in your own words, and tag NS27, Iterate, and Aalto Entrepreneurship Society.</p></article>
 </div></section>
 <section id="overview"><h2>Event overview</h2><div class="cards">

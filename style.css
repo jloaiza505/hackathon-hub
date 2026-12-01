@@ -17,3 +17,23 @@
 .event.milestone time,.event.milestone strong{color:#ffdc72}
 #challenges{margin-top:28px}
 #challenges .cards{margin-block:14px}
+
+.stack-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.stack-chips li {
+  max-width: 100%;
+  margin: 0;
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ice);
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
