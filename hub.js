@@ -13,11 +13,14 @@ const schedule = [
     ["10:30", "CREEM workshop", "", workshops],
     ["11:00", "Lunch", "Food & Co, A Bloc, Otaniementie 12, 2nd floor", [], "13:00"],
     ["11:30", "Keenable workshop", "", workshops],
+    ["12:00", "Runnable end-to-end demo", "Run from a fresh clone. Verify one real sponsor API call and check that the sample input produces the expected result.", [], "", true],
     ["13:00", "AWS workshop", "", workshops],
     ["14:00", "Boat (YC F26) workshop", "", workshops],
     ["14:00", "Cold plunge competition and sauna", "Startup Sauna, 3rd floor", [], "16:00"],
     ["15:00", "Verda workshop", "", workshops],
+    ["16:00", "Feature freeze", "Stop adding features. Run the full demo, check setup instructions and credits, and rehearse the pitch.", [], "", true],
     ["16:30", "Dinner", "", [], "17:30"],
+    ["17:30", "Submit and verify", "Submit the two-minute demo, GitHub repository link, and short project description. Confirm the submission went through and the links open.", [], "", true],
     ["18:00", "Submission deadline", "Demo, GitHub link and short description", [60, 30, 10, 5, 0]],
     ["18:15", "Pitches and judging", "", [10, 0]],
     ["20:45", "Top 40 announced", "", [10, 0]],
@@ -116,12 +119,14 @@ function renderSchedule() {
     const block = element("section", "", "group");
     const list = element("ul", "", "event-list");
     block.append(element("h3", heading), list);
-    for (const [hour, title, detail, , end] of events) {
-      const row = element("li", "", title === "Submission deadline" ? "event critical" : "event");
+    for (const [hour, title, detail, , end, milestone] of events) {
+      const row = element("li", "", "event");
+      if (milestone) row.classList.add("milestone");
+      if (title === "Submission deadline") row.classList.add("critical");
       const time = hour ? element("time", end ? hour + "–" + end : hour) : element("span", "—");
       if (hour) time.dateTime = new Date(eventTime(day, hour)).toISOString();
       const content = element("div");
-      content.append(element("strong", title));
+      content.append(element("strong", milestone ? "Team milestone · " + title : title));
       if (detail) content.append(element("p", detail));
       row.append(time, content);
       list.append(row);

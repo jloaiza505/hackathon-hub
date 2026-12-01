@@ -13,3 +13,5 @@
 .alert-active .button{color:#35121b}
 #dismiss-alerts{margin-top:10px}
 #dismiss-alerts[hidden]{display:none}
+.event.milestone{background:#332a12;border-inline-start:3px solid #ffdc72}
+.event.milestone time,.event.milestone strong{color:#ffdc72}
