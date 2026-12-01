@@ -12,3 +12,4 @@
 .alert-active .alert-panel{border-color:#ffabb7}
 .alert-active .button{color:#35121b}
 #dismiss-alerts{margin-top:10px}
+#dismiss-alerts[hidden]{display:none}
