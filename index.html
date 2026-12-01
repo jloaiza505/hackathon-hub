@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arctic Express · Hackathon Hub</title>
 <link rel="stylesheet" href="style.css?v=alert-controls">
-<script src="hub.js?v=alert-controls" defer></script>
+<script src="hub.js?v=next-event" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar"><strong>Arctic Express</strong><nav aria-label="Hub sections"><a href="#agenda">Agenda</a><a href="#rules">Rules</a><a href="#resources">Resources</a><a href="#partners">Partners</a></nav><span id="clock">Helsinki time</span></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
-  <div><p class="eyebrow">DEC 3–6, 2026 · ESPOO TO LAPLAND</p><h1 id="title">Hackathon hub</h1><p>Startup Sauna · Puumiehenkuja 5, 02150 Espoo</p><div class="actions"><a class="button" href="#agenda">View agenda</a><button type="button" id="enable">Enable desktop alerts</button></div></div>
+  <div><p class="eyebrow">Next up</p><div aria-live="polite"><h1 id="title">Hackathon hub</h1><p id="next-event-time"></p></div><div class="actions"><a class="button" href="#agenda">View agenda</a><button type="button" id="enable">Enable desktop alerts</button></div></div>
   <div class="deadline"><p class="eyebrow">GROUND HACK SUBMISSION</p><strong>Thu, Dec 3 · 18:00</strong><p id="countdown"></p><a href="#submission">Submission checklist</a></div>
 </section>
 <section class="alert-panel" aria-label="Reminders"><div><strong>Reminders</strong><p id="status" role="status"></p><div id="alerts" aria-live="polite"></div><button id="dismiss-alerts" type="button" hidden>Dismiss alerts</button></div><button id="test" type="button">Test alert</button></section>

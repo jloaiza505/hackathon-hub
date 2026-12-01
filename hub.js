@@ -213,8 +213,36 @@ function alertCandidates() {
 }
 
 const deadline = eventTime(3, "18:00");
+const nextEventDate = new Intl.DateTimeFormat("en-GB", {
+  timeZone: zone, weekday: "short", day: "numeric", month: "short"
+});
+
+function renderNextEvent(now) {
+  const timeLabel = get("next-event-time");
+  if (!timeLabel) return;
+  let nextTime = Infinity;
+  let title = "No more scheduled events";
+  let hour = "";
+  for (const [, day, group, events] of schedule) {
+    if (!visible(group)) continue;
+    for (const [start, name] of events) {
+      if (!start) continue;
+      const time = eventTime(day, start);
+      if (time < now || time >= nextTime) continue;
+      nextTime = time;
+      title = name;
+      hour = start;
+    }
+  }
+  const timeText = hour ? nextEventDate.format(nextTime) + " · " + hour + " Helsinki time" : "";
+  const heading = get("title");
+  if (heading.textContent !== title) heading.textContent = title;
+  if (timeLabel.textContent !== timeText) timeLabel.textContent = timeText;
+}
+
 let lastPoll = Date.now() - 5 * minute;
 function tick(now = Date.now()) {
+  renderNextEvent(now);
   get("clock").textContent = showTime(now) + " Helsinki";
   const remaining = Math.ceil((deadline - now) / minute);
   get("countdown").textContent = now > deadline ? "Submission deadline passed" :
@@ -285,6 +313,7 @@ get("focus").addEventListener("change", event => {
   state.focus = event.target.value;
   save();
   renderSchedule();
+  renderNextEvent(Date.now());
 });
 get("reminder").addEventListener("submit", event => {
   event.preventDefault();
