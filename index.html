@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arctic Express · Hackathon Hub</title>
 <link rel="stylesheet" href="style.css?v=challenge-ideas">
-<script src="hub.js?v=milestones" defer></script>
+<script src="hub.js?v=activity-countdown" defer></script>
 </head>
 <body>
-<header class="top"><div class="wrap bar"><strong>Arctic Express</strong><nav aria-label="Hub sections"><a href="#agenda">Agenda</a><a href="#rules">Rules</a><a href="#challenges">Challenge ideas</a><a href="#past-challenges">Past challenges</a><a href="#resources">Resources</a><a href="#partners">Partners</a></nav><span id="clock">Helsinki time</span></div></header>
+<header class="top"><div class="wrap bar"><strong>Arctic Express</strong><nav aria-label="Hub sections"><a href="#agenda">Agenda</a><a href="#rules">Rules</a><a href="#challenges">Challenge ideas</a><a href="#past-challenges">Past challenges</a><a href="#resources">Resources</a><a href="#partners">Partners</a><a href="#judges">Judges</a></nav><span id="clock">Helsinki time</span></div></header>
 <main class="wrap">
 <section class="hero" aria-labelledby="title">
-  <div><p class="eyebrow">Next up</p><div aria-live="polite"><h1 id="title">Hackathon hub</h1><p id="next-event-time"></p></div><div class="actions"><a class="button" href="#agenda">View agenda</a><button type="button" id="enable">Enable desktop alerts</button></div></div>
+  <div><p class="eyebrow">Current activity</p><h1 id="title" aria-live="polite">Hackathon hub</h1><p class="eyebrow">Next up</p><p id="next-event-time" aria-live="polite"></p><p id="next-event-countdown" role="timer"></p><div class="actions"><a class="button" href="#agenda">View agenda</a><button type="button" id="enable">Enable desktop alerts</button></div></div>
   <div class="deadline"><p class="eyebrow">GROUND HACK SUBMISSION</p><strong>Thu, Dec 3 · 18:00</strong><p id="countdown"></p><a href="#submission">Submission checklist</a></div>
 </section>
 <section class="alert-panel" aria-label="Reminders"><div><strong>Reminders</strong><p id="status" role="status"></p><div id="alerts" aria-live="polite"></div><button id="dismiss-alerts" type="button" hidden>Dismiss alerts</button></div><button id="test" type="button">Test alert</button></section>
@@ -20,7 +20,7 @@
 <label for="focus">December 4 itinerary</label>
 <select id="focus"><option value="all">Show both itineraries</option><option value="train">Train Hack · Top 40</option><option value="local">Local Tour · Optional</option></select>
 <div id="schedule"></div>
-<p class="muted">Mentors are available all weekend. Filmed interviews take place at Ground Hack and Kaamos Lodge.</p>
+<p class="muted">Mentors are available all weekend. Full Train Hack and Lapland schedules are shared directly with the Top 40. Filmed interviews take place at Ground Hack and Kaamos Lodge.</p>
 </section>
 <aside>
 <section class="panel" aria-labelledby="personal-title"><h2 id="personal-title">Personal reminders</h2>
@@ -33,28 +33,40 @@
 <h2 id="judging-title">Judging criteria</h2>
 <p>100 points total · 20 points each</p>
 <ul>
-<li>Technicality</li>
+<li>Technical execution</li>
+<li>CREEM + Keenable integration</li>
+<li>Business logic</li>
 <li>Creativity</li>
-<li>Usefulness</li>
-<li>Demo</li>
-<li>Track or sponsor alignment</li>
+<li>Working demo</li>
 </ul>
 </section>
 <section class="panel" id="submission"><h2>Submission checklist</h2><p>Thursday, Dec 3 at 18:00 Helsinki time</p>
-<label class="check"><input type="checkbox" data-check="demo"> Two-minute project demo</label>
-<label class="check"><input type="checkbox" data-check="repo"> GitHub repository link</label>
+<label class="check"><input type="checkbox" data-check="demo"> Two-minute demo video uploaded to YouTube and linked in the submission</label>
+<label class="check"><input type="checkbox" data-check="repo"> Public GitHub repository link</label>
 <label class="check"><input type="checkbox" data-check="description"> Short project description</label>
 </section>
 </aside>
 </div>
 <section id="rules"><h2>Tracks and rules</h2><div class="cards">
-<article class="panel"><h3>Tracks</h3><ul><li>Joint track · CREEM &amp; Keenable</li><li>Challenge 1 · Boat (YC F26)</li><li>Bounty · Verda</li></ul><p>Challenge reveal at 09:00 on Dec 3.</p><h3>Judging · 100 points</h3><p>Technicality, creativity, usefulness, demo, and track or sponsor alignment are worth 20 points each.</p></article>
-<article class="panel"><h3>Pitch format</h3><p><strong>Round 1 · 5 minutes.</strong> 1:30 pitch covering the problem, approach and high-level scheme, 1:30 live demo, and 2:00 Q&amp;A.</p><p><strong>Round 2 · 3 minutes.</strong> Eight to ten finalists are called individually to the stage and should be ready when called. 1:30 pitch and 1:30 demo.</p></article>
+<article class="panel"><h3>Main track · CREEM + Keenable</h3><p>Build during the hackathon with both CREEM and Keenable central to the product. The main track alone determines Top 40 qualification. Sales and traction earn zero extra Ground Hack points. Everyone starts from zero when the train challenge is announced.</p><p>The challenge reveal starts at 09:00 on Dec 3.</p></article>
+<article class="panel"><h3>Pitch format</h3>
+<p><strong>Round 1 · 18:15.</strong> Six rooms of eight teams. Each team gets 90 seconds to pitch and demo, live or from the recording, followed by 90 seconds of Q&amp;A. The jury scores the presentation. The top two teams in each room advance.</p>
+<p><strong>Final · 20:00.</strong> Twelve teams pitch on stage for 2 minutes 30 seconds each. Be ready to plug in when called. The Top 40 are announced at 21:00.</p>
+<p><strong>Sponsor judging.</strong> The general instructions say to queue at the sponsor’s room during Round 1 for a three-minute presentation on how your build pushes its technology. Boat’s brief says Kirill judges every Boat entry before 18:15. Confirm Boat’s judging time with the organizers.</p></article>
 <article class="panel"><h3>Submission rules</h3><ul><li>Build during the event. The competition repo must have zero prior commits.</li><li>Credit open-source libraries, APIs and pre-trained models. Follow sponsor API terms.</li><li>Submit all code and demos by the deadline.</li><li>Follow the law, ethical AI practices and the Code of Conduct. Use data with consent. Organizers can disqualify rule violations and unfair play.</li></ul></article>
 <article class="panel"><h3>Code of conduct</h3><p>Treat people courteously. Demeaning, threatening or discriminatory behavior is prohibited. Compete fairly, help others, respect equipment and clean up.</p><p>Rest, eat and check on teammates. Report concerns to an organizer. Reports are confidential.</p></article>
 </div></section>
 <section id="challenges" aria-labelledby="challenges-title">
 <h2 id="challenges-title">Challenge ideas and tool budgets</h2>
+<div class="cards">
+<article class="panel"><h3>Organizer ideas · CREEM + Keenable</h3><ul>
+<li><strong>Pricing Lab.</strong> Compare competitors and historical prices with Keenable, then create CREEM sandbox tiers and test checkout.</li>
+<li><strong>Add payments to my repo.</strong> Use Keenable to research CREEM and framework docs, then build and test a checkout and webhook integration in a CREEM sandbox and hand back a pull request.</li>
+<li><strong>An agent that sells to agents.</strong> Serve Keenable-powered data from a paid endpoint and charge calling agents per request with CREEM credits.</li>
+</ul></article>
+<article class="panel"><h3>Boat · Anti-SaaS</h3><p>Build during the event and run the core compute, fleet or fork tree on Boat’s Ubuntu VMs. Back performance or scale claims with a baseline and a rerunnable script. Ideas include synchronizing a fleet, simulating a system with one actor per VM, or benchmarking a low-level rewrite.</p><p>Judging is split evenly between technical depth and the explanation and live demo. Prizes are $10,000, $5,000 and $2,500 in Boat credits. The front page lists a year of Boat and an extra item for each winning team. Confirm award details with the organizers.</p></article>
+<article class="panel"><h3>Verda · Ground Hack bounty</h3><p>Open across tracks. Build during the event, run a core part of the solution on Verda, document your process and product choices, and post a link to the summary in Discord. Options include inference, GPU instances or clusters, CPU instances, and serverless containers.</p><p>The organizer lists a €10,000 shared credit pool and also lists individual awards of €10,000, €5,000 and €2,500 in cloud credits. Confirm the payout with the organizers.</p></article>
+</div>
 <p>Use these ideas to shortlist options before the Dec 3 challenge reveal at 09:00 Helsinki time. Confirm eligibility and tool access against the official brief before choosing. Development starts at 09:30.</p>
 <p>Each card shows a suggested stack and the experience that helps with its hardest parts.</p>
 <p class="muted">Token estimates assume 100 prototype runs and show model input / output separately. They exclude coding-assistant usage, retries, search calls, and compute. For example, 2,000 input and 500 output tokens per run total 200k input / 50k output.</p>
@@ -116,7 +128,7 @@
 <p><strong>What to know beforehand.</strong> Know how to make an API call and validate JSON. QA experience helps turn ambiguous requirements into testable acceptance criteria and spot what the generated checklist missed.</p>
 <p><strong>Idea.</strong> Turn a messy product brief into a structured QA checklist with explicit acceptance criteria. Demo one brief against a small set of expected results.</p>
 <p><strong>Tools and access.</strong> Claude Console and an API key, sample briefs, a JSON schema, and a backend or local script.</p>
-<p><strong>Budget.</strong> About 150k input / 60k output. Event materials list $50 in Claude API credits per participant. Check the balance and model rates in Console before running batches.</p></article>
+<p><strong>Budget.</strong> About 150k input / 60k output. Event materials list $100 in Claude API credits per participant. Check the balance and model rates in Console before running batches.</p></article>
 <article class="panel"><h3>Lovable</h3>
 <ul class="stack-chips" role="list" aria-label="Suggested stack">
   <li>Lovable</li>
@@ -150,7 +162,7 @@
 <p><strong>Idea.</strong> Make a customer-discovery tracker that turns interview notes into ranked product hypotheses with evidence attached.</p>
 <p><strong>Tools and access.</strong> A spreadsheet or small web app, consented or synthetic interview notes, and an optional Claude API key. Use mentor feedback to test the ranking.</p>
 <p><strong>Budget.</strong> Zero model tokens with manual scoring, or about 200k input / 40k output with summaries.</p></article>
-<article class="panel"><h3>Transition VC</h3>
+<article class="panel"><h3>Transition</h3>
 <ul class="stack-chips" role="list" aria-label="Suggested stack">
   <li>Spreadsheet or web app</li>
   <li>Scenario formulas</li>
@@ -196,18 +208,18 @@
 <li><strong>Open Doors Student Challenge · June.</strong> Build one interaction or interaction-led concept around the theme Moments in a month-long design competition. <a href="https://framer.opendoorscareers.com/">Challenge page</a> · <a href="https://www.youtube.com/watch?v=QCioxp3VDLg">Organizer walkthrough</a></li>
 </ul></article>
 <article class="panel"><h3>Project A</h3><p>No public brief surfaced in the six-month window. The most recent verified co-hosted hackathon was Project A × Yellow × TUM.ai on Apr 30–May 1. <a href="https://www.tum-ai.com/hackathons">TUM.ai archive</a></p></article>
-<article class="panel"><h3>Transition VC</h3><p>No public Transition-authored brief surfaced. At <strong>Hack on the Grid · Sep 11</strong>, Transition’s David Helgason served as a judge. Electricity Maps asked teams to build with live grid data for sustainability or power markets, with examples like carbon-aware EV charging and battery scheduling. <a href="https://luma.com/hki2v950">Organizer brief</a> · <a href="https://www.linkedin.com/posts/electricitymaps_our-first-judge-for-hack-on-the-grid-is-david-activity-7495777692039041024-ANcN">Judge announcement</a></p></article>
+<article class="panel"><h3>Transition</h3><p>No public Transition-authored brief surfaced. At <strong>Hack on the Grid · Sep 11</strong>, Transition’s David Helgason served as a judge. Electricity Maps asked teams to build with live grid data for sustainability or power markets, with examples like carbon-aware EV charging and battery scheduling. <a href="https://luma.com/hki2v950">Organizer brief</a> · <a href="https://www.linkedin.com/posts/electricitymaps_our-first-judge-for-hack-on-the-grid-is-david-activity-7495777692039041024-ANcN">Judge announcement</a></p></article>
 </div>
 </section>
 <section id="resources"><h2>Resources</h2><div class="cards">
-<article class="panel"><h3>Platform, teams and Wi-Fi</h3><p>Teams have 3–4 people. Create a team in the platform’s Teams panel and have teammates join. Solo participants can use the Discord intros and team match channel.</p><p>Wi-Fi network and password are pending. API keys and platform access will be distributed through Hackiterate.</p><div class="links"><a href="https://iterate.inc/arctic-express-hackathon?welcome=true&amp;tab=resources">Hackiterate Resources</a><a href="https://discord.com/invite/t96yNjetu">Join Discord</a></div></article>
+<article class="panel"><h3>Platform, teams and Wi-Fi</h3><p>Teams have 3–4 people. Create a team in the platform’s Teams panel and have teammates join. Solo participants can use the Discord intros and team match channel.</p><p>Wi-Fi network <strong>aalto open</strong>. API keys and platform access will be distributed through Hackiterate.</p><div class="links"><a href="https://iterate.inc/arctic-express-hackathon?welcome=true&amp;tab=resources">Hackiterate Resources</a><a href="https://discord.gg/yFFDfuJAf">Join Discord</a></div></article>
 <article class="panel">
 <h3>Anthropic · Claude API</h3>
 <p>Use Claude models from your app to turn inputs such as a sponsor brief into structured results.</p>
-<p><strong>Get access.</strong> $50 in Claude API credits per participant, active Dec 3 at 08:00 through Dec 6 at 23:59 Helsinki time. Sign in to the Claude Console account you want credited, submit the claim form, then check your balance. Credits may take a little while to appear.</p>
+<p><strong>Get access.</strong> $100 in Claude API credits per participant, active Dec 3 at 08:00 through Dec 6 at 23:59 Helsinki time. Sign in to the Claude Console account you want credited, submit the claim form, then check your balance. Credits may take a little while to appear.</p>
 <p><strong>Use it in the demo.</strong> Pick one task Claude improves, such as extracting requirements from a brief. Test it on a representative sample and show the input and the resulting checklist during the demo.</p>
 <p>Prizes in API credits · $2,000 first, $1,500 second, $1,000 third.</p>
-<a href="https://platform.claude.com/login?returnTo=%2Foffers%2Fe8c2a9a9-423b-4a1e-8563-27123c10dcb0">Claim Anthropic credits</a>
+<a href="https://iterate.inc/arctic-express-hackathon?welcome=true&amp;tab=resources">Open Hackiterate Resources for the Anthropic claim form</a>
 </article>
 <article class="panel" id="framer-access">
 <h3>Framer · Project landing page</h3>
@@ -219,11 +231,13 @@
 <article class="panel" id="lovable-access">
 <h3>Lovable · Working web app</h3>
 <p>Lovable builds web apps from plain-language prompts. Use it to get a clickable interface in front of teammates quickly while someone else integrates the sponsor API.</p>
-<p><strong>Get access.</strong> Check the API Keys section in Hackiterate Resources for the event claim instructions. The organizer’s latest saved notes list Lovable’s offer as pending. While you wait, create a Lovable account and select the public Free plan, which includes up to 5 build credits per day and 30 per month.</p>
+<p><strong>Get access.</strong> Claim your event code at the top of the Hackiterate page, then follow the Lovable redemption instructions.</p>
 <p><strong>Use it in the demo.</strong> During the event, prompt for one flow with a sample input and a visible result. For example, enter a question, run the sponsor-backed search, and show three results with source links. Test the live flow, then sync the code to GitHub during the event and add setup instructions for judges.</p>
-<div class="links"><a href="https://iterate.inc/arctic-express-hackathon?welcome=true&amp;tab=resources">Check event access</a><a href="https://lovable.dev/pricing">Start on Lovable Free</a><a href="https://docs.lovable.dev/integrations/github">Sync to GitHub</a></div>
+<div class="links"><a href="https://iterate.inc/arctic-express-hackathon?welcome=true&amp;tab=resources">Check event access</a><a href="https://community-hackathon-playbook.lovable.app/participant-resources#credits">Lovable redemption instructions</a><a href="https://docs.lovable.dev/integrations/github">Sync to GitHub</a></div>
 </article>
-<article class="panel"><h3>Share your acceptance</h3><p>Over 1,500 applied and 200 were accepted. Download your acceptance card from the organizer’s Resources page, post the unedited video on LinkedIn or X in your own words, and tag NS27, Iterate, and Aalto Entrepreneurship Society.</p></article>
+<article class="panel"><h3>Verda · €500 event compute</h3><p>Apply the event code <code>ARCTIC-EXPRESS-2026</code> in the Verda console.</p><a href="https://docs.verda.com/">Verda docs and quickstart</a></article>
+<article class="panel"><h3>Boat · First month free</h3><p>Claim your code at the top of Hackiterate. At Boat, sign in, open Dashboard → Billing → Redeem code, enter your code and complete checkout for the first month of the $100 plan. Cancel at the end of the hackathon to avoid next month’s charge.</p><a href="https://boat.dev/">Boat dashboard</a></article>
+<article class="panel"><h3>AWS workshop setup</h3><p>Thursday at 13:00 on the Design Factory main stage. Install Kiro CLI and Kiro Crew, then run <code>kiro-cli</code> and complete browser sign-in.</p><ul><li><code>curl -fsSL https://cli.kiro.dev/install | bash</code></li><li><code>curl -fsSL https://download.crew.kiro.dev/cli.sh | sh</code></li></ul></article>
 </div></section>
 <section id="overview"><h2>Event overview</h2><div class="cards">
 <article class="panel"><h3>Ground Hack</h3><p>On December 3, 200 hackers build on partner challenges at Startup Sauna in Espoo. The Top 40 are announced that evening. All members of each 3–4 person team must attend in person throughout the hackathon. Participants must be 18 or older. Snacks and drinks are available during Ground Hack.</p></article>
@@ -236,12 +250,23 @@
 <dt>Verda</dt><dd>European AI cloud with GPU instances, clusters and serverless inference. Bounty partner.</dd>
 <dt>AWS</dt><dd>Compute, storage and AI services including Amazon Bedrock and Kiro.</dd>
 <dt>Project A</dt><dd>Berlin-based early-stage investor offering capital and operational support.</dd>
-<dt>Transition VC</dt><dd>Early-stage European investor focused on the energy and climate transition.</dd>
+<dt>Transition</dt><dd>European early-stage investor backing founders who build technology for the physical world.</dd>
 <dt>Anthropic</dt><dd>Develops Claude models and tools for AI products and agents.</dd>
 <dt>Lovable</dt><dd>Builds full-stack web apps from plain-language prompts.</dd>
 <dt>Framer</dt><dd>No-code website design and publishing platform.</dd>
 </dl></div></section>
+<section id="judges"><h2>Organizer judges</h2><div class="panel"><dl class="partners">
+<dt>Vyacheslav Koliyanov</dt><dd>CTO at CREEM, building payments for indie hackers and agents.</dd>
+<dt>Natalie Chan</dt><dd>Project A analyst backing early-stage deep tech founders.</dd>
+<dt>Noel Matero</dt><dd>LLM inference at Verda.</dd>
+<dt>Elias Simojoki</dt><dd>LLM inference at Verda.</dd>
+<dt>Klaus Julin</dt><dd>Staff software engineer at Verda.</dd>
+<dt>Martins Jurkans</dt><dd>Operations at CREEM.</dd>
+<dt>Dominik Diak</dt><dd>Early-stage investing and support for European technical talent. Listed affiliation is [tbd].</dd>
+<dt>David Pacák</dt><dd>Investor at Transition.</dd>
+<dt>Inès Masson</dt><dd>Investor at Transition focused on AI and the physical world.</dd>
+</dl></div></section>
 </main>
-<footer class="wrap">Organized by NS27 × Iterate × Aaltoes. Details from the event front page and participant Resources tab.</footer>
+<footer class="wrap">Organized by NS27 × Iterate × Aaltoes. Details from the event front page, participant Resources tab, and organizer judge list.</footer>
 </body>
 </html>
