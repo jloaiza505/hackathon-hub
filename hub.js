@@ -263,16 +263,16 @@ function renderActivity(now) {
           title === "Anthropic credit window opens") continue;
       const time = eventTime(day, start);
       if (time <= now && now < eventTime(day + 1, "00:00") &&
-          (!current || time > current.time)) current = { event, title, time, end: end && eventTime(day, end) };
-      if (time > now && (!next || time < next.time)) next = { title, time, start };
+          (!current || time > current.time)) current = { title, time, end: end && eventTime(day, end) };
+      if (time > now && (!next || time < next.time)) next = { event, title, time, start };
     }
   }
 
   const active = current && (!current.end || now < current.end) ? current : undefined;
-  const row = active && agendaRows.get(active.event);
+  const row = next && agendaRows.get(next.event);
   if (row !== highlightedRow) {
-    highlightedRow?.removeAttribute("aria-current");
-    row?.setAttribute("aria-current", "true");
+    highlightedRow?.classList.remove("upcoming");
+    row?.classList.add("upcoming");
     highlightedRow = row;
   }
 
