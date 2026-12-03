@@ -1,4 +1,4 @@
-"use strict";
+﻿"use strict";
 
 const zone = "Europe/Helsinki";
 const minute = 60_000;

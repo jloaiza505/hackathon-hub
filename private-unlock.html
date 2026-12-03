@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team hub</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; box-sizing: border-box; background: #101923; color: #eef4fa; font: 1rem system-ui, sans-serif; }
+  main { box-sizing: border-box; width: min(100%, 28rem); padding: 1.5rem; border: 1px solid #526576; border-radius: .75rem; background: #192734; }
+  h1 { margin-top: 0; }
+  form { display: grid; gap: .75rem; }
+  input, button { min-width: 0; border-radius: .35rem; border: 1px solid #8195a6; padding: .65rem; font: inherit; }
+  button { background: #b6e3fc; color: #101923; cursor: pointer; }
+  :focus-visible { outline: 3px solid #f5bb68; outline-offset: 3px; }
+  #status { margin-bottom: 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Team hub</h1>
+  <form id="unlock">
+    <label for="password">Team password</label>
+    <input id="password" type="password" required autocomplete="current-password">
+    <button>Unlock hub</button>
+  </form>
+  <p id="status" role="status">This browser will remember your unlock.</p>
+  <noscript>Enable JavaScript to unlock the hub.</noscript>
+</main>
+<script>
+(() => {
+  const payload = (/* ENCRYPTED_PAYLOAD */ null);
+  const form = document.getElementById('unlock');
+  const passwordInput = document.getElementById('password');
+  const status = document.getElementById('status');
+  const button = form.querySelector('button');
+  const storageKey = 'hackathon-hub-unlock:' + location.pathname + ':' + payload.salt;
+  const decode = value => Uint8Array.from(atob(value), character => character.charCodeAt(0));
+  const encode = bytes => btoa(String.fromCharCode(...new Uint8Array(bytes)));
+
+  async function decrypt(key) {
+    const plaintext = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: decode(payload.iv) }, key, decode(payload.ciphertext)
+    );
+    return new TextDecoder().decode(plaintext);
+  }
+
+  function showHub(html) {
+    const hub = new DOMParser().parseFromString(html, 'text/html');
+    const source = hub.body.querySelector('script');
+    const script = document.createElement('script');
+    script.textContent = source.textContent;
+    source.remove();
+    document.documentElement.lang = hub.documentElement.lang;
+    document.head.replaceChildren(...hub.head.childNodes);
+    document.body.replaceChildren(...hub.body.childNodes);
+    document.body.append(script);
+  }
+
+  async function restore() {
+    button.disabled = true;
+    try {
+      const saved = localStorage.getItem(storageKey);
+      if (saved) {
+        const key = await crypto.subtle.importKey('raw', decode(saved), 'AES-GCM', false, ['decrypt']);
+        showHub(await decrypt(key));
+      }
+    } catch {
+      status.textContent = 'Enter the team password to unlock again.';
+    } finally {
+      button.disabled = false;
+    }
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    status.textContent = 'Unlocking…';
+    try {
+      const secret = await crypto.subtle.importKey(
+        'raw', new TextEncoder().encode(passwordInput.value), 'PBKDF2', false, ['deriveKey']
+      );
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', hash: 'SHA-256', salt: decode(payload.salt), iterations: payload.iterations },
+        secret, { name: 'AES-GCM', length: 256 }, true, ['decrypt']
+      );
+      const html = await decrypt(key);
+      passwordInput.value = '';
+      try {
+        localStorage.setItem(storageKey, encode(await crypto.subtle.exportKey('raw', key)));
+      } catch {
+        alert('This browser could not save the unlock. You may need to enter the team password again.');
+      }
+      showHub(html);
+    } catch {
+      status.textContent = 'That password could not unlock the hub. Try again.';
+      passwordInput.select();
+    } finally {
+      button.disabled = false;
+    }
+  });
+
+  if (crypto.subtle) {
+    restore();
+  } else {
+    button.disabled = true;
+    status.textContent = 'Open this page over HTTPS to unlock the hub.';
+  }
+})();
+</script>
+</body>
+</html>
