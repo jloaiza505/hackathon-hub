@@ -37,3 +37,11 @@
   font-size: .875rem;
   overflow-wrap: anywhere;
 }
+
+.event[aria-current="true"] {
+  background: #173a2d;
+  border-radius: 6px;
+  box-shadow: inset 3px 0 #72dfa2;
+}
+.event[aria-current="true"] time,
+.event[aria-current="true"] strong { color: #a4efbb; }
