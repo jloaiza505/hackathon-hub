@@ -5,29 +5,28 @@ const minute = 60_000;
 const workshops = [10, 0];
 const schedule = [
   ["Thu, Dec 3 · Ground Hack", 3, "", [
-    ["07:30", "Doors open and check-in", "Startup Sauna", [15]],
+    ["07:30", "Doors open and check-in", "Startup Sauna, Puumiehenkuja 5, 02150 Espoo", [15]],
     ["08:00", "Anthropic credit window opens", "", [0]],
     ["08:30", "Ground Hack starts", "The Stage", [10, 0]],
     ["09:00", "Challenge reveal and sponsor briefs", "", [10, 0]],
     ["09:30", "Development starts", "", [0]],
     ["10:30", "CREEM workshop", "", workshops],
     ["11:00", "Lunch", "Food & Co, A Bloc, Otaniementie 12, 2nd floor", [], "13:00"],
+    ["11:00", "Cold plunge competition and sauna", "Startup Sauna, 3rd floor", [], "16:00"],
     ["11:30", "Keenable workshop", "", workshops],
     ["12:00", "Runnable end-to-end demo", "Run from a fresh clone. Verify one real sponsor API call and check that the sample input produces the expected result.", [], "", true],
-    ["13:00", "AWS workshop", "", workshops],
+    ["13:00", "AWS workshop", "Design Factory main stage", workshops],
     ["14:00", "Boat (YC F26) workshop", "", workshops],
-    ["14:00", "Cold plunge competition and sauna", "Startup Sauna, 3rd floor", [], "16:00"],
     ["15:00", "Verda workshop", "", workshops],
     ["16:00", "Feature freeze", "Stop adding features. Run the full demo, check setup instructions and credits, and rehearse the pitch.", [], "", true],
     ["16:30", "Dinner", "", [], "17:30"],
-    ["17:30", "Submit and verify", "Submit the two-minute demo, GitHub repository link, and short project description. Confirm the submission went through and the links open.", [], "", true],
-    ["18:00", "Submission deadline", "Demo, GitHub link and short description", [60, 30, 10, 5, 0]],
-    ["18:15", "Pitches and judging", "", [10, 0]],
-    ["20:45", "Top 40 announced", "", [10, 0]],
-    ["21:00", "Winners pitch", "", [5, 0]],
-    ["21:45", "Side challenge awards", "", [0]],
-    ["22:15", "Close", "", []],
-    ["22:30", "Coach to the hotel · Top 40", "", [10]],
+    ["17:30", "Submit and verify", "Submit the two-minute YouTube demo link, public GitHub repository link, and short project description. Confirm the submission went through and the links open.", [], "", true],
+    ["18:00", "Submission deadline", "Two-minute YouTube demo, public GitHub link and short description", [60, 30, 10, 5, 0]],
+    ["18:15", "First-round pitches", "Judging rooms", [10, 0]],
+    ["20:00", "Finalists pitch on stage", "", [5, 0]],
+    ["21:00", "Top 40 announced", "", [10, 0]],
+    ["22:00", "Coach to the hotel · Top 40", "", [10]],
+    ["", "Sponsor awards", "Boat winner announced on stage. Exact award timing pending."],
     ["", "Top 40 overnight stay", "Omena Hotel, Lönnrotinkatu 13, Helsinki"]
   ]],
   ["Fri, Dec 4 · Train Hack", 4, "train", [
@@ -39,10 +38,11 @@ const schedule = [
   ["Fri, Dec 4 · Optional Local Tour", 4, "local", [
     ["09:00", "Sauna and pool · Group 1", "Hitsaajankatu 14, 00810", [], "11:00"],
     ["11:00", "Sauna and pool · Group 2", "Hitsaajankatu 14, 00810", [], "13:00"],
-    ["15:00", "Afterhack", "Co-hosted with Antler", [10, 0], "19:00"]
+    ["15:00", "Afterhack", "Antler, Merimiehenkatu 36 D, 00150 Helsinki", [10, 0], "21:00"]
   ]],
   ["Sat, Dec 5 · Lapland", 5, "train", [
     ["", "Time with partners and investors"],
+    ["", "All-day photo challenge", "Best Lapland photo and story wins. Result revealed at the gala dinner, time pending."],
     ["", "Full schedule shared with the Top 40"]
   ]],
   ["Sun, Dec 6 · Return to Helsinki", 6, "train", [
@@ -203,6 +203,12 @@ function notify(title, detail) {
   }
 }
 
+// Retain alert history for unchanged times when upgrading older browser state.
+const previousAlertStarts = {
+  "Top 40 announced": "20:45",
+  "Coach to the hotel · Top 40": "22:30"
+};
+
 function alertCandidates() {
   const candidates = [];
   for (const [, day, group, events] of schedule) {
@@ -210,7 +216,14 @@ function alertCandidates() {
     for (const [hour, title, , leads = []] of events) {
       for (const lead of leads) {
         const time = eventTime(day, hour);
-        candidates.push({ id: [day, title, lead].join("|"), title, time, lead });
+        const previousTitle = title === "First-round pitches" ? "Pitches and judging" : title;
+        const legacyId = [day, previousTitle, lead].join("|");
+        const previousStart = previousAlertStarts[title];
+        candidates.push({
+          id: [time, title, lead].join("|"),
+          legacyId: !previousStart || previousStart === hour ? legacyId : undefined,
+          title, time, lead
+        });
       }
     }
   }
@@ -222,32 +235,45 @@ const nextEventDate = new Intl.DateTimeFormat("en-GB", {
   timeZone: zone, weekday: "short", day: "numeric", month: "short"
 });
 
-function renderNextEvent(now) {
-  const timeLabel = get("next-event-time");
-  if (!timeLabel) return;
-  let nextTime = Infinity;
-  let title = "No more scheduled events";
-  let hour = "";
-  for (const [, day, group, events] of schedule) {
-    if (!visible(group)) continue;
-    for (const [start, name] of events) {
-      if (!start) continue;
+function formatNextCountdown(milliseconds) {
+  const seconds = Math.ceil(milliseconds / 1000);
+  const hours = Math.floor(seconds / 3600);
+  const minutes = Math.floor(seconds / 60) % 60;
+  const remainder = seconds % 60;
+  if (hours >= 24) return Math.floor(hours / 24) + "d " + (hours % 24) + "h " + minutes + "m";
+  if (hours) return hours + "h " + minutes + "m " + remainder + "s";
+  return minutes + "m " + String(remainder).padStart(2, "0") + "s";
+}
+
+function renderActivity(now) {
+  let current;
+  let next;
+  for (const [heading, day, group, events] of schedule) {
+    if (!visible(group) || heading.endsWith(" · Credits")) continue;
+    for (const [start, title, , , end, milestone] of events) {
+      if (!start || milestone || title === "Submission deadline" ||
+          title === "Anthropic credit window opens") continue;
       const time = eventTime(day, start);
-      if (time < now || time >= nextTime) continue;
-      nextTime = time;
-      title = name;
-      hour = start;
+      if (time <= now && now < eventTime(day + 1, "00:00") &&
+          (!current || time > current.time)) current = { title, time, end: end && eventTime(day, end) };
+      if (time > now && (!next || time < next.time)) next = { title, time, start };
     }
   }
-  const timeText = hour ? nextEventDate.format(nextTime) + " · " + hour + " Helsinki time" : "";
+
+  const title = current && (!current.end || now < current.end)
+    ? current.title : next ? "Between activities" : "No scheduled activity";
+  const nextText = next ? next.title + " · " + nextEventDate.format(next.time) +
+    " at " + next.start + " Helsinki time" : "No more scheduled activities";
   const heading = get("title");
+  const nextEvent = get("next-event-time");
   if (heading.textContent !== title) heading.textContent = title;
-  if (timeLabel.textContent !== timeText) timeLabel.textContent = timeText;
+  if (nextEvent.textContent !== nextText) nextEvent.textContent = nextText;
+  get("next-event-countdown").textContent = next ? "Starts in " + formatNextCountdown(next.time - now) : "";
 }
 
 let lastPoll = Date.now() - 5 * minute;
 function tick(now = Date.now()) {
-  renderNextEvent(now);
+  renderActivity(now);
   get("clock").textContent = showTime(now) + " Helsinki";
   const remaining = Math.ceil((deadline - now) / minute);
   get("countdown").textContent = now > deadline ? "Submission deadline passed" :
@@ -258,7 +284,8 @@ function tick(now = Date.now()) {
   const earliest = Math.max(lastPoll, now - 60 * minute);
   for (const item of alertCandidates()) {
     const alertTime = item.time - item.lead * minute;
-    if (alertTime < earliest || alertTime > now || state.sent.has(item.id)) continue;
+    if (alertTime < earliest || alertTime > now || state.sent.has(item.id) ||
+        (item.legacyId && state.sent.has(item.legacyId))) continue;
     state.sent.add(item.id);
     const key = item.title + "|" + item.time;
     const current = due.get(key);
@@ -318,7 +345,7 @@ get("focus").addEventListener("change", event => {
   state.focus = event.target.value;
   save();
   renderSchedule();
-  renderNextEvent(Date.now());
+  renderActivity(Date.now());
 });
 get("reminder").addEventListener("submit", event => {
   event.preventDefault();
@@ -356,5 +383,5 @@ renderSchedule();
 renderPersonal();
 updateStatus();
 tick();
-setInterval(tick, 5_000);
+setInterval(tick, 1_000);
 document.addEventListener("visibilitychange", () => tick());
