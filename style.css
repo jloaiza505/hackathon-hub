@@ -38,10 +38,15 @@
   overflow-wrap: anywhere;
 }
 
-.event[aria-current="true"] {
+.event.upcoming {
   background: #173a2d;
   border-radius: 6px;
   box-shadow: inset 3px 0 #72dfa2;
 }
-.event[aria-current="true"] time,
-.event[aria-current="true"] strong { color: #a4efbb; }
+.event.upcoming time,
+.event.upcoming strong { color: #a4efbb; }
+
+#title { font-weight: 650; }
+.next-activity { margin-top: 20px; padding: 18px; border: 1px solid #72dfa2; border-radius: 12px; background: #173a2d; }
+.next-activity h1 { font-size: clamp(1.65rem, 3.5vw, 2.75rem); line-height: 1.15; letter-spacing: -.035em; }
+#next-event-countdown { margin-bottom: 0; color: #a4efbb; font-size: 1.25rem; font-weight: 700; font-variant-numeric: tabular-nums; }
