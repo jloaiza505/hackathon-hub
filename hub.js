@@ -2,43 +2,43 @@
 
 const zone = "Europe/Helsinki";
 const minute = 60_000;
-const workshops = [10, 0];
+const agendaReminderLead = 5;
 const schedule = [
   ["Thu, Dec 3 · Ground Hack", 3, "", [
-    ["07:30", "Doors open and check-in", "Startup Sauna, Puumiehenkuja 5, 02150 Espoo", [15]],
-    ["08:00", "Anthropic credit window opens", "", [0]],
-    ["08:30", "Ground Hack starts", "The Stage", [10, 0]],
-    ["09:00", "Challenge reveal and sponsor briefs", "", [10, 0]],
-    ["09:30", "Development starts", "", [0]],
-    ["10:30", "CREEM workshop", "", workshops],
-    ["11:00", "Lunch", "Food & Co, A Bloc, Otaniementie 12, 2nd floor", [], "13:00"],
-    ["11:00", "Cold plunge competition and sauna", "Startup Sauna, 3rd floor", [], "16:00"],
-    ["11:30", "Keenable workshop", "", workshops],
-    ["12:00", "Runnable end-to-end demo", "Run from a fresh clone. Verify one real sponsor API call and check that the sample input produces the expected result.", [], "", true],
-    ["13:00", "AWS workshop", "Design Factory main stage", workshops],
-    ["14:00", "Boat (YC F26) workshop", "", workshops],
-    ["15:00", "Verda workshop", "", workshops],
-    ["16:00", "Feature freeze", "Stop adding features. Run the full demo, check setup instructions and credits, and rehearse the pitch.", [], "", true],
-    ["16:30", "Dinner", "", [], "17:30"],
-    ["17:30", "Submit and verify", "Submit the two-minute YouTube demo link, public GitHub repository link, and short project description. Confirm the submission went through and the links open.", [], "", true],
-    ["18:00", "Submission deadline", "Two-minute YouTube demo, public GitHub link and short description", [60, 30, 10, 5, 0]],
-    ["18:15", "First-round pitches", "Judging rooms", [10, 0]],
-    ["20:00", "Finalists pitch on stage", "", [5, 0]],
-    ["21:00", "Top 40 announced", "", [10, 0]],
-    ["22:00", "Coach to the hotel · Top 40", "", [10]],
+    ["07:30", "Doors open and check-in", "Startup Sauna, Puumiehenkuja 5, 02150 Espoo"],
+    ["08:00", "Anthropic credit window opens", ""],
+    ["08:30", "Ground Hack starts", "The Stage"],
+    ["09:00", "Challenge reveal and sponsor briefs", ""],
+    ["09:30", "Development starts", ""],
+    ["10:30", "CREEM workshop", ""],
+    ["11:00", "Lunch", "Food & Co, A Bloc, Otaniementie 12, 2nd floor", "13:00"],
+    ["11:00", "Cold plunge competition and sauna", "Startup Sauna, 3rd floor", "16:00"],
+    ["11:30", "Keenable workshop", ""],
+    ["12:00", "Runnable end-to-end demo", "Run from a fresh clone. Verify one real sponsor API call and check that the sample input produces the expected result.", "", true],
+    ["13:00", "AWS workshop", "Design Factory main stage"],
+    ["14:00", "Boat (YC F26) workshop", ""],
+    ["15:00", "Verda workshop", ""],
+    ["16:00", "Feature freeze", "Stop adding features. Run the full demo, check setup instructions and credits, and rehearse the pitch.", "", true],
+    ["16:30", "Dinner", "", "17:30"],
+    ["17:30", "Submit and verify", "Submit the two-minute YouTube demo link, public GitHub repository link, and short project description. Confirm the submission went through and the links open.", "", true],
+    ["18:00", "Submission deadline", "Two-minute YouTube demo, public GitHub link and short description"],
+    ["18:15", "First-round pitches", "Judging rooms"],
+    ["20:00", "Finalists pitch on stage", ""],
+    ["21:00", "Top 40 announced", ""],
+    ["22:00", "Coach to the hotel · Top 40", ""],
     ["", "Sponsor awards", "Boat winner announced on stage. Exact award timing pending."],
     ["", "Top 40 overnight stay", "Omena Hotel, Lönnrotinkatu 13, Helsinki"]
   ]],
   ["Fri, Dec 4 · Train Hack", 4, "train", [
-    ["07:30", "Breakfast takeaway", "Bär bar cafe, Fredrikinkatu 30", [10]],
-    ["08:20", "Train departs for Rovaniemi", "Helsinki Central Station, Kaivokatu 1", [30, 10, 0]],
+    ["07:30", "Breakfast takeaway", "Bär bar cafe, Fredrikinkatu 30"],
+    ["08:20", "Train departs for Rovaniemi", "Helsinki Central Station, Kaivokatu 1"],
     ["", "Evening pitches at Kaamos Lodge", "Exact time to be announced"],
     ["", "Full schedule shared with the Top 40"]
   ]],
   ["Fri, Dec 4 · Optional Local Tour", 4, "local", [
-    ["09:00", "Sauna and pool · Group 1", "Hitsaajankatu 14, 00810", [], "11:00"],
-    ["11:00", "Sauna and pool · Group 2", "Hitsaajankatu 14, 00810", [], "13:00"],
-    ["15:00", "Afterhack", "Antler, Merimiehenkatu 36 D, 00150 Helsinki", [10, 0], "21:00"]
+    ["09:00", "Sauna and pool · Group 1", "Hitsaajankatu 14, 00810", "11:00"],
+    ["11:00", "Sauna and pool · Group 2", "Hitsaajankatu 14, 00810", "13:00"],
+    ["15:00", "Afterhack", "Antler, Merimiehenkatu 36 D, 00150 Helsinki", "21:00"]
   ]],
   ["Sat, Dec 5 · Lapland", 5, "train", [
     ["", "Time with partners and investors"],
@@ -46,11 +46,11 @@ const schedule = [
     ["", "Full schedule shared with the Top 40"]
   ]],
   ["Sun, Dec 6 · Return to Helsinki", 6, "train", [
-    ["17:39", "Arrive at Helsinki Central", "", [10, 0]],
+    ["17:39", "Arrive at Helsinki Central", ""],
     ["", "Flights from Helsinki Airport after 20:00 recommended"]
   ]],
   ["Sun, Dec 6 · Credits", 6, "", [
-    ["23:59", "Anthropic credit window closes", "", [60, 10, 0]]
+    ["23:59", "Anthropic credit window closes", ""]
   ]]
 ];
 
@@ -125,7 +125,7 @@ function renderSchedule() {
     const list = element("ul", "", "event-list");
     block.append(element("h3", heading), list);
     for (const event of events) {
-      const [hour, title, detail, , end, milestone] = event;
+      const [hour, title, detail, end, milestone] = event;
       const row = element("li", "", "event");
       agendaRows.set(event, row);
       if (milestone) row.classList.add("milestone");
@@ -220,18 +220,16 @@ function alertCandidates() {
   const candidates = [];
   for (const [, day, group, events] of schedule) {
     if (!visible(group)) continue;
-    for (const [hour, title, , leads = []] of events) {
-      for (const lead of leads) {
-        const time = eventTime(day, hour);
-        const previousTitle = title === "First-round pitches" ? "Pitches and judging" : title;
-        const legacyId = [day, previousTitle, lead].join("|");
-        const previousStart = previousAlertStarts[title];
-        candidates.push({
-          id: [time, title, lead].join("|"),
-          legacyId: !previousStart || previousStart === hour ? legacyId : undefined,
-          title, time, lead
-        });
-      }
+    for (const [hour, title] of events) {
+      if (!hour) continue;
+      const lead = agendaReminderLead;
+      const time = eventTime(day, hour);
+      const previousStart = previousAlertStarts[title];
+      candidates.push({
+        id: [time, title, lead].join("|"),
+        legacyId: !previousStart || previousStart === hour ? [day, title, lead].join("|") : undefined,
+        title, time, lead
+      });
     }
   }
   return candidates.concat(state.personal);
@@ -258,7 +256,7 @@ function renderActivity(now) {
   for (const [heading, day, group, events] of schedule) {
     if (!visible(group) || heading.endsWith(" · Credits")) continue;
     for (const event of events) {
-      const [start, title, , , end, milestone] = event;
+      const [start, title, , end, milestone] = event;
       if (!start || milestone || title === "Submission deadline" ||
           title === "Anthropic credit window opens") continue;
       const time = eventTime(day, start);
