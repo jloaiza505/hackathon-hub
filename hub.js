@@ -286,21 +286,47 @@ function renderActivity(now) {
   get("next-event-countdown").textContent = next ? "Starts in " + formatNextCountdown(next.time - now) : "";
 }
 
-const clockFormat = { hour: "numeric", minute: "2-digit", hour12: true };
-const localClock = new Intl.DateTimeFormat("en-US", clockFormat);
-const helsinkiClock = new Intl.DateTimeFormat("en-US", { ...clockFormat, timeZone: zone });
+const helsinkiClock = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric", minute: "2-digit", hour12: true, timeZone: zone
+});
 
-let lastPoll = Date.now() - 5 * minute;
-function tick(now = Date.now()) {
+let serverClockOffset;
+function hubNow() {
+  return serverClockOffset === undefined ? Date.now() : serverClockOffset + performance.now();
+}
+
+async function syncClock() {
+  if (location.protocol !== "https:" && location.protocol !== "http:") return;
+  const url = new URL(location.href);
+  url.searchParams.set("helsinki-clock", Math.random().toString(36).slice(2));
+  try {
+    const start = performance.now();
+    const response = await fetch(url, {
+      method: "HEAD", cache: "no-store", signal: AbortSignal.timeout(4_000)
+    });
+    const received = performance.now();
+    const serverTime = Date.parse(response.headers.get("Date"));
+    const age = Number(response.headers.get("Age") || 0);
+    if (response.ok && Number.isFinite(serverTime) && age === 0) {
+      // HTTP dates have one-second precision. Anchor to the request midpoint.
+      serverClockOffset = serverTime + 500 - (start + received) / 2;
+    }
+  } catch {
+    // Keep the last synchronized clock, or the device clock on the first failure.
+  }
+}
+
+let lastPoll;
+function tick(now = hubNow()) {
   renderActivity(now);
-  get("clock").textContent = localClock.format(now) + " local · " + helsinkiClock.format(now) + " Helsinki";
+  get("clock").textContent = helsinkiClock.format(now) + " Helsinki";
   const remaining = Math.ceil((deadline - now) / minute);
   get("countdown").textContent = now > deadline ? "Submission deadline passed" :
     remaining === 0 ? "Submission due now" :
     Math.floor(remaining / 1440) + "d " + (Math.floor(remaining / 60) % 24) + "h " + (remaining % 60) + "m remaining";
 
   const due = new Map();
-  const earliest = Math.max(lastPoll, now - 60 * minute);
+  const earliest = Math.max(lastPoll ?? now - 5 * minute, now - 60 * minute);
   for (const item of alertCandidates()) {
     const alertTime = item.time - item.lead * minute;
     if (alertTime < earliest || alertTime > now || state.sent.has(item.id) ||
@@ -364,7 +390,7 @@ get("focus").addEventListener("change", event => {
   state.focus = event.target.value;
   save();
   renderSchedule();
-  renderActivity(Date.now());
+  renderActivity(hubNow());
 });
 get("reminder").addEventListener("submit", event => {
   event.preventDefault();
@@ -373,7 +399,7 @@ get("reminder").addEventListener("submit", event => {
   const title = values.get("title").trim();
   const time = helsinkiTime(values.get("time"));
   const lead = Number(values.get("lead"));
-  const now = Date.now();
+  const now = hubNow();
   if (!title || !time || time <= now) {
     get("form-status").textContent = "Enter a title and a valid future Helsinki time.";
     return;
@@ -401,6 +427,11 @@ for (const checkbox of document.querySelectorAll("[data-check]")) {
 renderSchedule();
 renderPersonal();
 updateStatus();
-tick();
-setInterval(tick, 1_000);
-document.addEventListener("visibilitychange", () => tick());
+syncClock().then(() => {
+  tick();
+  setInterval(tick, 1_000);
+  setInterval(syncClock, 5 * minute);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) syncClock().then(() => tick());
+  });
+});
