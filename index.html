@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Arctic Express · Hackathon Hub</title>
-<link rel="stylesheet" href="style.css?v=current-activity">
-<script src="hub.js?v=helsinki-server-clock" defer></script>
+<link rel="stylesheet" href="style.css?v=up-next">
+<script src="hub.js?v=up-next" defer></script>
 </head>
 <body>
 <header class="top"><div class="wrap bar"><strong>Arctic Express</strong><nav aria-label="Hub sections"><a href="#agenda">Agenda</a><a href="#rules">Rules</a><a href="#challenges">Challenge ideas</a><a href="#past-challenges">Past challenges</a><a href="#resources">Resources</a><a href="#partners">Partners</a><a href="#judges">Judges</a></nav><span id="clock">Helsinki time</span></div></header>
 <main class="wrap">
-<section class="hero" aria-labelledby="title">
-  <div><p class="eyebrow">Current activity</p><h1 id="title" aria-live="polite">Hackathon hub</h1><p class="eyebrow">Next up</p><p id="next-event-time" aria-live="polite"></p><p id="next-event-countdown" role="timer"></p><div class="actions"><a class="button" href="#agenda">View agenda</a><button type="button" id="enable">Enable desktop alerts</button></div></div>
+<section class="hero" aria-labelledby="next-event-time">
+  <div><p class="eyebrow">Current activity</p><p id="title" aria-live="polite">Hackathon hub</p><div class="next-activity"><p class="eyebrow">Next up</p><h1 id="next-event-time" aria-live="polite">Checking the agenda</h1><p id="next-event-countdown" role="timer"></p></div><div class="actions"><a class="button" href="#agenda">View agenda</a><button type="button" id="enable">Enable desktop alerts</button></div></div>
   <div class="deadline"><p class="eyebrow">GROUND HACK SUBMISSION</p><strong>Thu, Dec 3 · 18:00</strong><p id="countdown"></p><a href="#submission">Submission checklist</a></div>
 </section>
 <section class="alert-panel" aria-label="Reminders"><div><strong>Reminders</strong><p id="status" role="status"></p><div id="alerts" aria-live="polite"></div><button id="dismiss-alerts" type="button" hidden>Dismiss alerts</button></div><button id="test" type="button">Test alert</button></section>
