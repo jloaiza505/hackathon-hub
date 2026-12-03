@@ -111,7 +111,12 @@ function visible(group) {
   return !group || state.focus === "all" || group === state.focus;
 }
 
+const agendaRows = new Map();
+let highlightedRow;
+
 function renderSchedule() {
+  agendaRows.clear();
+  highlightedRow = undefined;
   const target = get("schedule");
   target.replaceChildren();
   for (const [heading, day, group, events] of schedule) {
@@ -119,8 +124,10 @@ function renderSchedule() {
     const block = element("section", "", "group");
     const list = element("ul", "", "event-list");
     block.append(element("h3", heading), list);
-    for (const [hour, title, detail, , end, milestone] of events) {
+    for (const event of events) {
+      const [hour, title, detail, , end, milestone] = event;
       const row = element("li", "", "event");
+      agendaRows.set(event, row);
       if (milestone) row.classList.add("milestone");
       if (title === "Submission deadline") row.classList.add("critical");
       const time = hour ? element("time", end ? hour + "–" + end : hour) : element("span", "—");
@@ -250,18 +257,26 @@ function renderActivity(now) {
   let next;
   for (const [heading, day, group, events] of schedule) {
     if (!visible(group) || heading.endsWith(" · Credits")) continue;
-    for (const [start, title, , , end, milestone] of events) {
+    for (const event of events) {
+      const [start, title, , , end, milestone] = event;
       if (!start || milestone || title === "Submission deadline" ||
           title === "Anthropic credit window opens") continue;
       const time = eventTime(day, start);
       if (time <= now && now < eventTime(day + 1, "00:00") &&
-          (!current || time > current.time)) current = { title, time, end: end && eventTime(day, end) };
+          (!current || time > current.time)) current = { event, title, time, end: end && eventTime(day, end) };
       if (time > now && (!next || time < next.time)) next = { title, time, start };
     }
   }
 
-  const title = current && (!current.end || now < current.end)
-    ? current.title : next ? "Between activities" : "No scheduled activity";
+  const active = current && (!current.end || now < current.end) ? current : undefined;
+  const row = active && agendaRows.get(active.event);
+  if (row !== highlightedRow) {
+    highlightedRow?.removeAttribute("aria-current");
+    row?.setAttribute("aria-current", "true");
+    highlightedRow = row;
+  }
+
+  const title = active?.title ?? (next ? "Between activities" : "No scheduled activity");
   const nextText = next ? next.title + " · " + nextEventDate.format(next.time) +
     " at " + next.start + " Helsinki time" : "No more scheduled activities";
   const heading = get("title");
@@ -271,10 +286,14 @@ function renderActivity(now) {
   get("next-event-countdown").textContent = next ? "Starts in " + formatNextCountdown(next.time - now) : "";
 }
 
+const clockFormat = { hour: "numeric", minute: "2-digit", hour12: true };
+const localClock = new Intl.DateTimeFormat("en-US", clockFormat);
+const helsinkiClock = new Intl.DateTimeFormat("en-US", { ...clockFormat, timeZone: zone });
+
 let lastPoll = Date.now() - 5 * minute;
 function tick(now = Date.now()) {
   renderActivity(now);
-  get("clock").textContent = showTime(now) + " Helsinki";
+  get("clock").textContent = localClock.format(now) + " local · " + helsinkiClock.format(now) + " Helsinki";
   const remaining = Math.ceil((deadline - now) / minute);
   get("countdown").textContent = now > deadline ? "Submission deadline passed" :
     remaining === 0 ? "Submission due now" :
